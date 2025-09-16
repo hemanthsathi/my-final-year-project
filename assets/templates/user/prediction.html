@@ -1,0 +1,199 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>Motor Fault Detection</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="" name="keywords">
+    <meta content="" name="description">
+
+    <!-- Favicon -->
+    <link href="{% static "user/img/favicon.ico" %}" rel="icon">
+
+    <!-- Google Web Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Saira:wght@500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Icon Font Stylesheet -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Libraries Stylesheet -->
+    <link href="{% static "user/lib/animate/animate.min.css" %}" rel="stylesheet">
+    <link href="{% static "user/lib/owlcarousel/assets/owl.carousel.min.css" %}" rel="stylesheet">
+
+    <!-- Customized Bootstrap Stylesheet -->
+    <link href="{% static "user/css/bootstrap.min.css" %}" rel="stylesheet">
+
+    <!-- Template Stylesheet -->
+    <link href="{% static "user/css/style.css" %}" rel="stylesheet">
+
+    <style>
+        input {
+            width: 400px;
+            padding: 8px;
+            margin-bottom: 16px;            
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+
+        .custom-button {
+            background-color: white;
+            color:whitesmoke;
+            padding: 10px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            width: 100%;
+        }
+                body {
+                    background-color:rgb(247, 245, 241); /* Light background for better contrast */
+                }
+                .form-container {
+                    max-width: 500px;
+                    margin: auto;
+                    padding: 20px;
+                    background:rgb(243, 172, 40);
+                    border-radius: 8px;
+                    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+                    color: beige;
+                }
+                .form-group {
+                    margin-bottom: 0.5rem; /* Reduced spacing between fields */
+                }
+                .form-group label {
+                    font-weight: bold;
+                }
+                .form-control {
+                    border-radius: 4px;
+                }
+                .btn {
+                    width: 100%;
+                    height: 60px;
+                }
+                .radio-inline {
+                    display: inline-block;
+                    margin-right: 10px;
+                }
+            
+   
+   
+    </style>
+</head>
+</head>
+
+<body>
+    <!-- Spinner Start -->
+    <div id="spinner"
+        class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
+        <div class="spinner-grow text-primary" role="status"></div>
+    </div>
+    <!-- Spinner End -->
+
+
+    <!-- Navbar Start -->
+    <div class="container-fluid fixed-top px-0 wow fadeIn" data-wow-delay="0.1s">
+        <div class="top-bar text-white-50 row gx-0 align-items-center d-none d-lg-flex">
+            <div class="col-lg-6 px-5 text-start">
+                <small><i class="fa fa-map-marker-alt me-2"></i>Gandhi colony, Rajamahendharavaram</small>
+                <small class="ms-4"><i class="fa fa-envelope me-2"></i>rgtech@.in</small>
+            </div>
+            <div class="col-lg-6 px-5 text-end">
+                <small>Follow us:</small>
+                <a class="text-white-50 ms-3" href=""><i class="fab fa-facebook-f"></i></a>
+                <a class="text-white-50 ms-3" href=""><i class="fab fa-twitter"></i></a>
+                <a class="text-white-50 ms-3" href=""><i class="fab fa-linkedin-in"></i></a>
+                <a class="text-white-50 ms-3" href=""><i class="fab fa-instagram"></i></a>
+            </div>
+        </div>
+
+        <nav class="navbar navbar-expand-lg navbar-dark py-lg-0 px-lg-5 wow fadeIn" data-wow-delay="0.1s">
+            <a href="user-index.html" class="navbar-brand ms-4 ms-lg-0">
+                <h1 class="fw-bold text-primary m-0">Motor Fault Detection<span class="text-white"></span></h1>
+            </a>
+            <button type="button" class="navbar-toggler me-4" data-bs-toggle="collapse"
+                data-bs-target="#navbarCollapse">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarCollapse">
+                <div class="navbar-nav ms-auto p-4 p-lg-0">
+                    <a href="{% url "user_dashboard" %}" class="nav-item nav-link ">Dashboard</a>
+                    <a href="{% url "user_prediction" %}" class="nav-item nav-link active ">Motor_Fault_Detection</a>
+                    <a href="{% url "user_profile" %}" class="nav-item nav-link ">My Profile</a>
+                    <a href="{% url "user_feedback" %}" class="nav-item nav-link">Feedback</a>
+                    <a href="{% url "userlogout" %}" class="nav-item nav-link">Logout</a>
+
+                </a>
+            </div>
+    </div>
+    </nav>
+    </div>
+    <!-- Navbar End -->
+
+    <!-- Page Header Start -->
+    <div class="container-fluid page-header mb-5 wow fadeIn" data-wow-delay="0.1s">
+        <div class="container text-center">
+            <h3 class="display-8 text-white animated slideInDown mb-4">Motor_Fault_Detection</h3>
+            <nav aria-label="breadcrumb animated slideInDown">
+                <ol class="breadcrumb justify-content-center mb-0">
+                   
+            </nav>
+        </div>
+    </div>
+    
+        
+            <div class="container mt-5 mb-5 p-4">
+                <h3 class="display-4 text-center text-primary animated fadeInUp mb-4"></h3>
+                <div class="form-container">
+                    <form action="{% url 'user_prediction' %}" method="POST">
+                        {% csrf_token %}
+                      
+                    
+                                             
+                        <label for="Power">Power:</label>
+                        <input type="text" id="Power" name="Power" required><br><br>
+                
+                        <label for="Current">Current:</label>
+                        <input type="text" id="Current" name="Current" required><br><br>
+                
+                        <label for="Temp">Temperature:</label>
+                        <input type="text" id="Temp" name="Temp" required><br><br>
+                        
+                        
+                    
+                       
+                        <!-- Submit Button -->
+                        <div class="text-center">
+                            <button class="btn btn-primary" type="submit" style="background-color:darkorange; color: whitesmoke; width: 100px; ">Submit</button>
+                        </div>
+                    </form>
+
+                    {% if prediction %}
+        <h2>Prediction: The motor is {{ prediction }}</h2>
+    {% endif %}
+                    
+          
+        
+    </div>
+
+
+
+    <!-- JavaScript Libraries -->
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{% static "user/lib/wow/wow.min.js" %}"></script>
+    <script src="{% static "user/lib/easing/easing.min.js" %}"></script>
+    <script src="{% static "user/lib/waypoints/waypoints.min.js" %}"></script>
+    <script src="{% static "user/lib/owlcarousel/owl.carousel.min.js" %}"></script>
+    <script src="{% static "user/lib/parallax/parallax.min.js" %}"></script>
+    <script src="{% static "user/js/main.js" %}"></script>
+</body>
+
+</html>
